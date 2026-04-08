@@ -152,10 +152,13 @@ def create_app() -> "gr.Blocks":
             def export_entities(entities):
                 if not entities:
                     return None, "No entities to export."
-                import os
-                out_path = os.path.join(os.getcwd(), "_export_entities.tsv")
-                FormatConverter.entities_to_tsv(entities, out_path)
-                return out_path, f"Exported {len(entities)} entities."
+                import tempfile
+                tmp = tempfile.NamedTemporaryFile(
+                    mode="w", suffix=".tsv", prefix="entities_", delete=False
+                )
+                tmp.close()
+                FormatConverter.entities_to_tsv(entities, tmp.name)
+                return tmp.name, f"Exported {len(entities)} entities."
 
             export_btn.click(
                 fn=export_entities,
