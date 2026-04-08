@@ -8,7 +8,7 @@ from typing import Dict, List, Optional, Tuple
 from booknlp_forge.config.language_config import LanguageConfig
 
 
-# Maps style name → (open_pattern, close_pattern, style_key)
+# Each tuple: (open_char, close_char, style_name)
 _STYLE_PATTERNS: List[Tuple[str, str, str]] = [
     ("\u00ab", "\u00bb", "guillemets"),          # « »
     ("\u2039", "\u203a", "single_guillemets"),    # ‹ ›

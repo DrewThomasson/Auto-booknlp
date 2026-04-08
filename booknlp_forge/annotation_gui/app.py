@@ -152,7 +152,7 @@ def create_app() -> "gr.Blocks":
             def export_entities(entities):
                 if not entities:
                     return None, "No entities to export."
-                import tempfile, os
+                import os
                 out_path = os.path.join(os.getcwd(), "_export_entities.tsv")
                 FormatConverter.entities_to_tsv(entities, out_path)
                 return out_path, f"Exported {len(entities)} entities."
