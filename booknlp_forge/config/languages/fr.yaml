@@ -1,0 +1,21 @@
+language_code: "fr"
+language_name: "French"
+huggingface_model: "camembert-base"
+spacy_model: "fr_core_news_sm"
+pronouns:
+  masculine: ["il", "ils", "lui", "eux"]
+  feminine: ["elle", "elles"]
+  neutral: []
+narrator_pronouns: ["je", "me", "moi", "mon", "ma", "mes"]
+honorifics:
+  "monsieur": "m."
+  "madame": "mme."
+  "mademoiselle": "mlle."
+  "duc": "duc"
+  "duchesse": "duchesse"
+quote_characters:
+  guillemets: ["\u00ab", "\u00bb"]
+  double: ['"', "\u201c", "\u201d"]
+  single: ["\u2039", "\u203a"]
+  dash: ["\u2014", "\u2013"]
+gender_name_priors_file: null

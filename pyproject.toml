@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booknlp-forge"
+version = "0.1.0"
+description = "A multilingual BookNLP training & inference toolkit"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+dependencies = [
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+    "spacy>=3.5.0",
+    "TorchCRF>=1.1.0",
+    "scikit-learn>=1.2.0",
+    "numpy>=1.24.0",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+    "gradio>=4.0.0",
+    "litellm>=1.0.0",
+    "sentencepiece>=0.1.99",
+    "plotly>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0.0", "pytest-cov"]
+
+[project.scripts]
+booknlp-forge = "booknlp_forge.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["booknlp_forge*"]
+
+[tool.setuptools.package-data]
+booknlp_forge = ["config/languages/*.yaml"]

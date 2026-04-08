@@ -1,0 +1,20 @@
+language_code: "ja"
+language_name: "Japanese"
+huggingface_model: "cl-tohoku/bert-base-japanese-whole-word-masking"
+spacy_model: "ja_core_news_sm"
+pronouns:
+  masculine: ["\u5f7c", "\u5f7c\u306e", "\u5f7c\u306b", "\u5f7c\u3092"]
+  feminine: ["\u5f7c\u5973", "\u5f7c\u5973\u306e", "\u5f7c\u5973\u306b", "\u5f7c\u5973\u3092"]
+  neutral: ["\u305d\u306e\u4eba", "\u305d\u306e\u65b9"]
+narrator_pronouns: ["\u79c1", "\u307c\u304f", "\u308f\u305f\u3057", "\u4fe1"]
+honorifics:
+  "\u3055\u3093": "\u3055\u3093"
+  "\u304f\u3093": "\u304f\u3093"
+  "\u3061\u3083\u3093": "\u3061\u3083\u3093"
+  "\u6c0f": "\u6c0f"
+  "\u5148\u751f": "\u5148\u751f"
+quote_characters:
+  kagikakko: ["\u300c", "\u300d"]
+  double_kagikakko: ["\u300e", "\u300f"]
+  double: ['"', "\u201c", "\u201d"]
+gender_name_priors_file: null
