@@ -1,0 +1,19 @@
+language_code: "es"
+language_name: "Spanish"
+huggingface_model: "dccuchile/bert-base-spanish-wwm-cased"
+spacy_model: "es_core_news_sm"
+pronouns:
+  masculine: ["\u00e9l", "lo", "le", "su", "sus"]
+  feminine: ["ella", "la", "le", "su", "sus"]
+  neutral: ["ellos", "ellas"]
+narrator_pronouns: ["yo", "me", "mi", "m\u00ed"]
+honorifics:
+  "se\u00f1or": "sr."
+  "se\u00f1ora": "sra."
+  "se\u00f1orita": "srta."
+  "doctor": "dr."
+quote_characters:
+  guillemets: ["\u00ab", "\u00bb"]
+  double: ['"', "\u201c", "\u201d"]
+  dash: ["\u2014", "\u2013"]
+gender_name_priors_file: null

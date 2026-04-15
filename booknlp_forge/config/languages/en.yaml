@@ -1,0 +1,19 @@
+language_code: "en"
+language_name: "English"
+huggingface_model: "bert-base-cased"
+spacy_model: "en_core_web_sm"
+pronouns:
+  masculine: ["he", "him", "his", "himself"]
+  feminine: ["she", "her", "hers", "herself"]
+  neutral: ["they", "them", "their", "theirs", "themselves"]
+narrator_pronouns: ["I", "me", "my", "mine", "myself"]
+honorifics:
+  "mr.": "mr."
+  "mrs.": "mrs."
+  "ms.": "ms."
+  "dr.": "dr."
+  "prof.": "prof."
+quote_characters:
+  double: ['"', "\u201c", "\u201d"]
+  single: ["'", "\u2018", "\u2019"]
+gender_name_priors_file: null

@@ -1,0 +1,21 @@
+language_code: "pt"
+language_name: "Portuguese"
+huggingface_model: "neuralmind/bert-base-portuguese-cased"
+spacy_model: "pt_core_news_sm"
+pronouns:
+  masculine: ["ele", "o", "lhe", "seu", "seus"]
+  feminine: ["ela", "a", "lhe", "sua", "suas"]
+  neutral: ["eles", "elas"]
+narrator_pronouns: ["eu", "me", "mim", "meu", "minha"]
+honorifics:
+  "senhor": "sr."
+  "senhora": "sra."
+  "senhorita": "srta."
+  "doutor": "dr."
+  "professor": "prof."
+quote_characters:
+  guillemets: ["\u00ab", "\u00bb"]
+  double: ['"', "\u201c", "\u201d"]
+  single: ["\u2018", "\u2019"]
+  dash: ["\u2014", "\u2013"]
+gender_name_priors_file: null

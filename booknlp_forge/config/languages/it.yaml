@@ -1,0 +1,21 @@
+language_code: "it"
+language_name: "Italian"
+huggingface_model: "dbmdz/bert-base-italian-cased"
+spacy_model: "it_core_news_sm"
+pronouns:
+  masculine: ["lui", "egli", "lo", "gli", "il", "suo", "sua", "suoi"]
+  feminine: ["lei", "ella", "la", "le", "sua", "sue"]
+  neutral: ["loro"]
+narrator_pronouns: ["io", "mi", "me", "mio", "mia"]
+honorifics:
+  "signore": "sig."
+  "signora": "sig.ra"
+  "signorina": "sig.na"
+  "dottore": "dott."
+  "professore": "prof."
+quote_characters:
+  guillemets: ["\u00ab", "\u00bb"]
+  double: ['"', "\u201c", "\u201d"]
+  single: ["\u2018", "\u2019"]
+  dash: ["\u2014", "\u2013"]
+gender_name_priors_file: null

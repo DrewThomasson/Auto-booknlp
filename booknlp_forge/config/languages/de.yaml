@@ -1,0 +1,19 @@
+language_code: "de"
+language_name: "German"
+huggingface_model: "deepset/gbert-base"
+spacy_model: "de_core_news_sm"
+pronouns:
+  masculine: ["er", "ihm", "ihn", "sein", "seine", "seiner", "seinen", "seinem"]
+  feminine: ["sie", "ihr", "ihre", "ihrer", "ihren", "ihrem"]
+  neutral: ["es"]
+narrator_pronouns: ["ich", "mich", "mir", "mein", "meine"]
+honorifics:
+  "herr": "hr."
+  "frau": "fr."
+  "dr.": "dr."
+  "prof.": "prof."
+quote_characters:
+  guillemets: ["\u201e", "\u201c"]
+  double: ['"']
+  single: ["\u201a", "\u2018"]
+gender_name_priors_file: null
