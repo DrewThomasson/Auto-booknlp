@@ -5,6 +5,130 @@ from unittest.mock import MagicMock, patch
 
 from booknlp_forge.data_generation.annotation_reconciler import AnnotationReconciler
 from booknlp_forge.data_generation.quality_estimator import QualityEstimator
+from booknlp_forge.data_generation.llm_client import LLMConfig, LLMClient
+
+
+# ------------------------------------------------------------------ #
+# LLMConfig / LLMClient unit tests                                   #
+# ------------------------------------------------------------------ #
+
+def test_llmconfig_defaults():
+    cfg = LLMConfig()
+    assert cfg.provider == "openai"
+    assert cfg.gguf_path is None
+    assert cfg.n_gpu_layers == 0
+    assert cfg.n_ctx == 4096
+
+
+def test_llmconfig_gguf_fields():
+    cfg = LLMConfig(gguf_path="/models/llama.gguf", n_gpu_layers=32, n_ctx=8192)
+    assert cfg.gguf_path == "/models/llama.gguf"
+    assert cfg.n_gpu_layers == 32
+    assert cfg.n_ctx == 8192
+
+
+def test_llmclient_requires_litellm_when_no_gguf(monkeypatch):
+    """Without a gguf_path and without litellm, should raise ImportError."""
+    import booknlp_forge.data_generation.llm_client as mod
+    monkeypatch.setattr(mod, "_LITELLM_AVAILABLE", False)
+    with pytest.raises(ImportError, match="litellm"):
+        LLMClient(LLMConfig())
+
+
+def test_llmclient_requires_llamacpp_when_gguf_set(monkeypatch, tmp_path):
+    """With gguf_path set but llama-cpp-python missing, should raise ImportError."""
+    import booknlp_forge.data_generation.llm_client as mod
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", False)
+    fake_gguf = tmp_path / "model.gguf"
+    fake_gguf.write_bytes(b"fake")
+    with pytest.raises(ImportError, match="llama-cpp-python"):
+        LLMClient(LLMConfig(gguf_path=str(fake_gguf)))
+
+
+def test_llmclient_gguf_missing_file(monkeypatch):
+    """Non-existent GGUF path should raise FileNotFoundError."""
+    import booknlp_forge.data_generation.llm_client as mod
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", True)
+    monkeypatch.setattr(mod, "_LlamaCpp", MagicMock())
+    with pytest.raises(FileNotFoundError):
+        LLMClient(LLMConfig(gguf_path="/nonexistent/model.gguf"))
+
+
+def test_llmclient_llamacpp_complete(monkeypatch, tmp_path):
+    """LLMClient with gguf_path should call create_chat_completion."""
+    import booknlp_forge.data_generation.llm_client as mod
+
+    # Write a fake GGUF file so the file-existence check passes
+    fake_gguf = tmp_path / "model.gguf"
+    fake_gguf.write_bytes(b"fake")
+
+    fake_llama = MagicMock()
+    fake_llama.create_chat_completion.return_value = {
+        "choices": [{"message": {"content": "  Hello world  "}}]
+    }
+    MockLlamaCpp = MagicMock(return_value=fake_llama)
+
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", True)
+    monkeypatch.setattr(mod, "_LlamaCpp", MockLlamaCpp)
+
+    client = LLMClient(LLMConfig(gguf_path=str(fake_gguf)))
+    assert client._backend == "llamacpp"
+    result = client.complete("Say hello")
+    assert result == "Hello world"
+    fake_llama.create_chat_completion.assert_called_once()
+
+
+def test_llmclient_llamacpp_complete_json(monkeypatch, tmp_path):
+    """complete_json should parse JSON returned by llama.cpp."""
+    import booknlp_forge.data_generation.llm_client as mod
+
+    fake_gguf = tmp_path / "model.gguf"
+    fake_gguf.write_bytes(b"fake")
+
+    fake_llama = MagicMock()
+    fake_llama.create_chat_completion.return_value = {
+        "choices": [{"message": {"content": '{"key": "value"}'}}]
+    }
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", True)
+    monkeypatch.setattr(mod, "_LlamaCpp", MagicMock(return_value=fake_llama))
+
+    client = LLMClient(LLMConfig(gguf_path=str(fake_gguf)))
+    result = client.complete_json("Return JSON")
+    assert result == {"key": "value"}
+
+
+def test_from_gguf_factory(monkeypatch, tmp_path):
+    """LLMClient.from_gguf() should create a client with the correct config."""
+    import booknlp_forge.data_generation.llm_client as mod
+
+    fake_gguf = tmp_path / "model.gguf"
+    fake_gguf.write_bytes(b"fake")
+
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", True)
+    monkeypatch.setattr(mod, "_LlamaCpp", MagicMock(return_value=MagicMock()))
+
+    client = LLMClient.from_gguf(str(fake_gguf), n_ctx=2048, n_gpu_layers=16)
+    assert client._backend == "llamacpp"
+    assert client.config.gguf_path == str(fake_gguf)
+    assert client.config.n_ctx == 2048
+    assert client.config.n_gpu_layers == 16
+
+
+def test_from_env_reads_gguf_path(monkeypatch, tmp_path):
+    """from_env() should pick up BOOKNLP_LLM_GGUF_PATH."""
+    import booknlp_forge.data_generation.llm_client as mod
+
+    fake_gguf = tmp_path / "model.gguf"
+    fake_gguf.write_bytes(b"fake")
+
+    monkeypatch.setenv("BOOKNLP_LLM_GGUF_PATH", str(fake_gguf))
+    monkeypatch.setenv("BOOKNLP_LLM_N_GPU_LAYERS", "8")
+    monkeypatch.setattr(mod, "_LLAMACPP_AVAILABLE", True)
+    monkeypatch.setattr(mod, "_LlamaCpp", MagicMock(return_value=MagicMock()))
+
+    client = LLMClient.from_env()
+    assert client._backend == "llamacpp"
+    assert client.config.n_gpu_layers == 8
 
 
 def test_reconciler_basic():

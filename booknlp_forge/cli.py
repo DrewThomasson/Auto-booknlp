@@ -47,9 +47,25 @@ def generate_data(
     language: str = typer.Option(..., "--language", help="Language code (e.g. en, fr)"),
     llm_provider: str = typer.Option("openai", "--llm-provider", help="LLM provider"),
     model: str = typer.Option("gpt-4o", "--model", help="LLM model name"),
+    gguf_path: Optional[str] = typer.Option(
+        None,
+        "--gguf-path",
+        help="Path to a local .gguf model file for offline llama.cpp inference. "
+             "When set, --llm-provider and --model are ignored.",
+    ),
+    n_gpu_layers: int = typer.Option(
+        0,
+        "--n-gpu-layers",
+        help="Number of model layers to offload to GPU (llama.cpp only; 0 = CPU-only).",
+    ),
     output_dir: Optional[str] = typer.Option(None, "--output-dir", "-o", help="Output directory"),
 ) -> None:
-    """Generate annotated training data from .txt files using an LLM."""
+    """Generate annotated training data from .txt files using an LLM.
+
+    Supports any API-based provider (OpenAI, Anthropic, Ollama, …) as well as
+    fully offline inference from a local GGUF file via llama.cpp
+    (``--gguf-path /path/to/model.gguf``).
+    """
     import os
     import glob as _glob
 
@@ -67,7 +83,12 @@ def generate_data(
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(1) from exc
 
-    llm_config = LLMConfig(provider=llm_provider, model=model)
+    if gguf_path:
+        console.print(f"[cyan]Using local llama.cpp model: {gguf_path}[/cyan]")
+        llm_config = LLMConfig(gguf_path=gguf_path, n_gpu_layers=n_gpu_layers)
+    else:
+        llm_config = LLMConfig(provider=llm_provider, model=model)
+
     try:
         llm = LLMClient(llm_config)
     except Exception as exc:

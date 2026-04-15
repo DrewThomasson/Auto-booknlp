@@ -28,6 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0.0", "pytest-cov"]
+llamacpp = ["llama-cpp-python>=0.2.0"]
 
 [project.scripts]
 booknlp-forge = "booknlp_forge.cli:app"
